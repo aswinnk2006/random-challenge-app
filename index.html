@@ -3,7 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Random Challenge</title>
+    <meta name="description" content="Get a random fun challenge with one click!" />
+    <meta name="theme-color" content="#6c5ce7" />
+    <title>Random Challenge 🎲</title>
+
+    <!-- Emoji favicon, no image file needed -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>"
+    />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,7 +20,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+
+    <!-- Scripts load without blocking the page, order is kept -->
+    <script src="challenges.js" defer></script>
+    <script src="script.js" defer></script>
   </head>
+
   <body>
     <!-- Decorative floating shapes (CSS only) -->
     <div class="shapes" aria-hidden="true">
@@ -24,26 +38,36 @@
     </div>
 
     <main class="app">
-      <h1 class="title">🎲 Random Challenge</h1>
+      <header>
+        <h1 class="title">
+          <span aria-hidden="true">🎲</span> Random Challenge
+        </h1>
+      </header>
 
-      <section class="card">
-        <p id="challenge" class="challenge-text">
+      <section class="card" aria-label="Your challenge">
+        <!-- aria-live makes screen readers read each new challenge aloud -->
+        <p id="challenge" class="challenge-text" aria-live="polite">
           Click the button to get a challenge!
         </p>
       </section>
 
-      <button id="newBtn" class="new-btn">New Challenge</button>
+      <button id="newBtn" class="new-btn" type="button">
+        New Challenge
+      </button>
 
-      <p class="counter">
+      <p class="counter" aria-live="polite">
         Challenges taken: <span id="count">0</span>
       </p>
+
+      <noscript>
+        <p class="challenge-text">
+          Please turn on JavaScript to get your challenges 🙂
+        </p>
+      </noscript>
     </main>
 
     <footer class="footer">
-      Built with Docker, Jenkins &amp; AWS 🚀
+      Built with Docker, Jenkins &amp; AWS <span aria-hidden="true">🚀</span>
     </footer>
-
-    <script src="challenges.js"></script>
-    <script src="script.js"></script>
   </body>
 </html>
