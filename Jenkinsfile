@@ -1,9 +1,13 @@
 pipeline {
     agent any
 
+    triggers {
+        pollSCM('H/2 * * * *')   // checks GitHub about every 2 minutes
+    }
+
     environment {
-        IMAGE    = 'YOUR_DOCKERHUB_USERNAME/random-challenge-app'
-        EC2_HOST = 'ubuntu@YOUR_EC2_PUBLIC_IP'   // use ec2-user for Amazon Linux
+        IMAGE     = 'yourdockerhubusername/random-challenge-app'   // all lowercase
+        CONTAINER = 'challenge-app'
     }
 
     stages {
@@ -25,30 +29,34 @@ pipeline {
                     credentialsId: 'dockerhub-creds',
                     usernameVariable: 'DH_USER',
                     passwordVariable: 'DH_PASS')]) {
-                    sh 'echo $DH_PASS | docker login -u $DH_USER --password-stdin'
-                    sh 'docker push $IMAGE:$BUILD_NUMBER'
-                    sh 'docker push $IMAGE:latest'
+                    sh '''
+                    echo $DH_PASS | docker login -u $DH_USER --password-stdin
+                    docker push $IMAGE:$BUILD_NUMBER
+                    docker push $IMAGE:latest
+                    '''
                 }
             }
         }
 
-        stage('Deploy to EC2') {
+        stage('Deploy') {
             steps {
-                sshagent(['ec2-ssh-key']) {
-                    sh """
-                    ssh -o StrictHostKeyChecking=no $EC2_HOST '
-                      docker pull $IMAGE:latest &&
-                      docker stop challenge-app || true &&
-                      docker rm challenge-app || true &&
-                      docker run -d --name challenge-app -p 80:80 --restart unless-stopped $IMAGE:latest
-                    '
-                    """
-                }
+                sh '''
+                docker pull $IMAGE:latest
+                docker stop $CONTAINER || true
+                docker rm $CONTAINER || true
+                docker run -d --name $CONTAINER -p 80:80 --restart unless-stopped $IMAGE:latest
+                '''
             }
         }
     }
 
     post {
+        success {
+            echo 'Deployed! Open http://18.206.209.17'
+        }
+        failure {
+            echo 'Build failed. Check the Console Output.'
+        }
         always {
             sh 'docker logout || true'
         }
