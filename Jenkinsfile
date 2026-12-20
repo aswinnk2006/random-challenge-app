@@ -2,11 +2,11 @@ pipeline {
     agent any
 
     triggers {
-        pollSCM('H/2 * * * *')   // checks GitHub about every 2 minutes
+        pollSCM('H/2 * * * *')
     }
 
     environment {
-        IMAGE     = 'yourdockerhubusername/random-challenge-app'   // all lowercase
+        IMAGE     = 'random-challenge-app'
         CONTAINER = 'challenge-app'
     }
 
@@ -23,25 +23,9 @@ pipeline {
             }
         }
 
-        stage('Push to Docker Hub') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'dockerhub-creds',
-                    usernameVariable: 'DH_USER',
-                    passwordVariable: 'DH_PASS')]) {
-                    sh '''
-                    echo $DH_PASS | docker login -u $DH_USER --password-stdin
-                    docker push $IMAGE:$BUILD_NUMBER
-                    docker push $IMAGE:latest
-                    '''
-                }
-            }
-        }
-
         stage('Deploy') {
             steps {
                 sh '''
-                docker pull $IMAGE:latest
                 docker stop $CONTAINER || true
                 docker rm $CONTAINER || true
                 docker run -d --name $CONTAINER -p 80:80 --restart unless-stopped $IMAGE:latest
@@ -56,9 +40,6 @@ pipeline {
         }
         failure {
             echo 'Build failed. Check the Console Output.'
-        }
-        always {
-            sh 'docker logout || true'
         }
     }
 }
