@@ -1,0 +1,8 @@
+services:
+  web:
+    build: .
+    image: YOUR_DOCKERHUB_USERNAME/random-challenge-app:latest
+    container_name: challenge-app
+    ports:
+      - "8080:80"
+    restart: unless-stopped

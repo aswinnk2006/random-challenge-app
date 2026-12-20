@@ -1,0 +1,6 @@
+.git
+.gitignore
+Jenkinsfile
+docker-compose.yml
+README.md
+node_modules

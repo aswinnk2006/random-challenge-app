@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Decorative floating shapes (CSS only) -->
+    <div class="shapes" aria-hidden="true">
+      <span class="shape shape-1"></span>
+      <span class="shape shape-2"></span>
+      <span class="shape shape-3"></span>
+      <span class="shape shape-4"></span>
+      <span class="shape shape-5"></span>
+      <span class="shape shape-6"></span>
+    </div>
+
+    <main class="app">
+      <h1 class="title">🎲 Random Challenge</h1>
+
+      <section class="card">
+        <p id="challenge" class="challenge-text">
+          Click the button to get a challenge!
+        </p>
+      </section>
+
+      <button id="newBtn" class="new-btn">New Challenge</button>
+
+      <p class="counter">
+        Challenges taken: <span id="count">0</span>
+      </p>
+    </main>
+
+    <footer class="footer">
+      Built with Docker, Jenkins &amp; AWS 🚀
+    </footer>
+
+    <script src="challenges.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

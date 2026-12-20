@@ -1,0 +1,315 @@
+/* ============================================================
+   Random Challenge — vibrant glassmorphism redesign
+   Pure CSS, no libraries.
+   ============================================================ */
+
+/* ---------- CSS variables (color system) ---------- */
+:root {
+  /* Background gradient stops */
+  --bg-1: #0f0c29;
+  --bg-2: #302b63;
+  --bg-3: #24243e;
+
+  /* Accents */
+  --accent-1: #ff416c; /* hot pink  */
+  --accent-2: #ff4b2b; /* orange    */
+  --accent-3: #00d2ff; /* cyan      */
+  --accent-4: #3a7bd5; /* blue      */
+
+  /* Card / glass */
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-blur: 18px;
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.75);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.5;
+
+  /* Animated gradient background */
+  background: linear-gradient(
+    -45deg,
+    var(--bg-1),
+    var(--bg-2),
+    var(--bg-3),
+    #1a1a2e
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 14s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Floating decorative shapes ---------- */
+.shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.35;
+  filter: blur(2px);
+  animation: float 12s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 90px;
+  height: 90px;
+  top: 12%;
+  left: 8%;
+  background: radial-gradient(circle, var(--accent-1), transparent 70%);
+  animation-duration: 11s;
+}
+
+.shape-2 {
+  width: 140px;
+  height: 140px;
+  top: 60%;
+  left: 82%;
+  background: radial-gradient(circle, var(--accent-3), transparent 70%);
+  animation-duration: 15s;
+  animation-delay: -3s;
+}
+
+.shape-3 {
+  width: 60px;
+  height: 60px;
+  top: 75%;
+  left: 12%;
+  background: radial-gradient(circle, var(--accent-2), transparent 70%);
+  animation-duration: 9s;
+  animation-delay: -5s;
+}
+
+.shape-4 {
+  width: 120px;
+  height: 120px;
+  top: 8%;
+  left: 70%;
+  background: radial-gradient(circle, var(--accent-4), transparent 70%);
+  animation-duration: 13s;
+  animation-delay: -7s;
+}
+
+.shape-5 {
+  width: 45px;
+  height: 45px;
+  top: 40%;
+  left: 92%;
+  background: radial-gradient(circle, var(--accent-1), transparent 70%);
+  animation-duration: 10s;
+  animation-delay: -2s;
+}
+
+.shape-6 {
+  width: 70px;
+  height: 70px;
+  top: 85%;
+  left: 40%;
+  background: radial-gradient(circle, var(--accent-3), transparent 70%);
+  animation-duration: 16s;
+  animation-delay: -9s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -30px) scale(1.08);
+  }
+  50% {
+    transform: translate(-15px, 15px) scale(0.94);
+  }
+  75% {
+    transform: translate(25px, 10px) scale(1.04);
+  }
+}
+
+/* ---------- Layout ---------- */
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+  width: 100%;
+}
+
+/* ---------- Title ---------- */
+.title {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 32px;
+  text-shadow: 0 0 30px rgba(0, 210, 255, 0.4);
+}
+
+/* ---------- Challenge card (glassmorphism) ---------- */
+.card {
+  width: 100%;
+  padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
+  border-radius: 24px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  margin-bottom: 32px;
+
+  /* Pop-in animation on load */
+  animation: popIn 0.7s var(--ease) both;
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.challenge-text {
+  font-size: clamp(1.15rem, 3vw, 1.6rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+/* ---------- New Challenge button ---------- */
+.new-btn {
+  font-family: inherit;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  font-weight: 800;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 18px 48px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  position: relative;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  box-shadow: 0 4px 20px rgba(255, 65, 108, 0.45);
+  transition:
+    transform 0.2s var(--ease),
+    box-shadow 0.3s var(--ease),
+    filter 0.3s var(--ease);
+}
+
+.new-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow:
+    0 8px 40px rgba(255, 65, 108, 0.7),
+    0 0 30px rgba(255, 75, 43, 0.5);
+}
+
+.new-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 2px 10px rgba(255, 65, 108, 0.4);
+}
+
+.new-btn:focus-visible {
+  outline: 3px solid var(--accent-3);
+  outline-offset: 4px;
+}
+
+/* ---------- Counter ---------- */
+.counter {
+  margin-top: 28px;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.counter #count {
+  display: inline-block;
+  font-weight: 800;
+  color: var(--accent-3);
+  text-shadow: 0 0 12px rgba(0, 210, 255, 0.6);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 48px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .new-btn {
+    padding: 16px 36px;
+    width: 100%;
+  }
+
+  .shapes {
+    opacity: 0.6; /* tone down decoration on small screens */
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .shape,
+  .card {
+    animation: none;
+  }
+
+  .new-btn {
+    transition: none;
+  }
+}
