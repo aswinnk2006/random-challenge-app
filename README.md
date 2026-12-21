@@ -2,10 +2,6 @@
 
 A simple web app that shows a random challenge every time you click a button. The app is small on purpose: the main goal of this project is the **automated CI/CD pipeline** that builds and deploys it to AWS EC2 on every `git push`.
 
-**Live demo:** http://YOUR_EC2_PUBLIC_IP
-
-![App Screenshot](screenshot.png)
-
 ---
 
 ## 🛠️ Tech Stack
